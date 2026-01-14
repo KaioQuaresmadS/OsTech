@@ -1,0 +1,6 @@
+@OsTech.API_HostAddress = http://localhost:5076
+
+GET {{OsTech.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
