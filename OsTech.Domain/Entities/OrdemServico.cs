@@ -1,9 +1,10 @@
-﻿using System;
+﻿using OsTech.Domain.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using OsTech.Domain.Enums;
 
 namespace OsTech.Domain.Entities
 {
@@ -22,7 +23,10 @@ namespace OsTech.Domain.Entities
 
 
         // Navegações
+
+        [JsonIgnore]
         public Cliente Cliente { get; set; } = null!;
+        [JsonIgnore]
         public Equipamento Equipamento { get; set; } = null!;
     }
 }

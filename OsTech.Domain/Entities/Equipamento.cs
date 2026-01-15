@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsTech.Domain.Entities
@@ -17,7 +18,10 @@ namespace OsTech.Domain.Entities
         public string? Observacoes { get; set; }
 
         //Navegações
+
+        [JsonIgnore]
         public Cliente Cliente { get; set; } = null!;
+        [JsonIgnore]
         public ICollection<OrdemServico> OrdensServico { get; set; } = new List<OrdemServico>();
     }
 }
