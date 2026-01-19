@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using OsTech.Infrastructure.Persistence;
 using OsTech.Domain.Interfaces.Repositories;
 using OsTech.Infrastructure.Repositories;
+using OsTech.Domain.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Repositórios
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<IEquipamentoRepository, EquipamentoRepository>();
+builder.Services.AddScoped<IOrdemServicoRepository, OrdemServicoRepository>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();

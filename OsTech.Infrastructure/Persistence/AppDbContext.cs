@@ -18,55 +18,60 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        //Configuração básica de Cliente
         modelBuilder.Entity<Cliente>(entity =>
         {
+            entity.Property(c => c.Id)
+                  .ValueGeneratedNever();
+
             entity.Property(c => c.Nome)
-                    .IsRequired()
-                    .HasMaxLength(150);
-
-            entity.Property(c => c.Email)
-                    .HasMaxLength(150);
-
-            entity.Property(c => c.Telefone)
-                    .HasMaxLength(20);
+                  .IsRequired()
+                  .HasMaxLength(150);
         });
 
-        //Configuração básica de Equipamento
         modelBuilder.Entity<Equipamento>(entity =>
         {
+            entity.Property(e => e.Id)
+                  .ValueGeneratedNever();
+
             entity.Property(e => e.Tipo)
-                    .IsRequired()
-                    .HasMaxLength(100);
+                  .IsRequired()
+                  .HasMaxLength(100);
 
             entity.Property(e => e.Marca)
-                    .IsRequired()
-                    .HasMaxLength(100);
+                  .IsRequired()
+                  .HasMaxLength(100);
 
             entity.Property(e => e.Modelo)
-                    .IsRequired()
-                    .HasMaxLength(100);
+                  .IsRequired()
+                  .HasMaxLength(100);
 
-            // Configuração básica de OrdemServico
-            modelBuilder.Entity<OrdemServico>(entity =>
-            {
-                entity.Property(o => o.DescricaoProblema)
-                      .IsRequired()
-                      .HasMaxLength(500);
+            entity.HasOne(e => e.Cliente)
+                  .WithMany(c => c.Equipamentos)
+                  .HasForeignKey(e => e.ClienteId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
 
-                entity.Property(o => o.ValorServico)
-                      .HasColumnType("decimal(18,2)");
+        modelBuilder.Entity<OrdemServico>(entity =>
+        {
+            entity.Property(o => o.Id)
+                  .ValueGeneratedNever();
 
-                entity.HasOne(o => o.Cliente)
-                      .WithMany(c => c.OrdensServico)
-                      .HasForeignKey(o => o.ClienteId)
-                      .OnDelete(DeleteBehavior.Restrict);
+            entity.Property(o => o.DescricaoProblema)
+                  .IsRequired()
+                  .HasMaxLength(500);
 
-                entity.HasOne(o => o.Equipamento)
-                      .WithMany(e => e.OrdensServico)
-                      .HasForeignKey(o => o.EquipamentoId)
-                      .OnDelete(DeleteBehavior.Restrict);
-            });
+            entity.Property(o => o.ValorServico)
+                  .HasColumnType("decimal(18,2)");
+
+            entity.HasOne(o => o.Cliente)
+                  .WithMany(c => c.OrdensServico)
+                  .HasForeignKey(o => o.ClienteId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(o => o.Equipamento)
+                  .WithMany(e => e.OrdensServico)
+                  .HasForeignKey(o => o.EquipamentoId)
+                  .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

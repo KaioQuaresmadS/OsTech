@@ -4,10 +4,9 @@ using OsTech.Domain.Interfaces.Repositories;
 
 namespace OsTech.API.Controllers
 {
-
     [ApiController]
     [Route("api/[controller]")]
-    public class ClientesController : Controller
+    public class ClientesController : ControllerBase
     {
         private readonly IClienteRepository _clienteRepository;
 
@@ -16,7 +15,7 @@ namespace OsTech.API.Controllers
             _clienteRepository = clienteRepository;
         }
 
-        //GET: api/clientes
+        // GET: api/Clientes
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Cliente>>> Get()
         {
@@ -24,20 +23,19 @@ namespace OsTech.API.Controllers
             return Ok(clientes);
         }
 
-        //GET: api/clientes/5
-        [HttpGet("{id:int}")]
-        public async Task<ActionResult<Cliente>> GetById(int id)
+        // GET: api/Clientes/{id}
+        // id agora é Guid
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<Cliente>> GetById(Guid id)
         {
             var cliente = await _clienteRepository.GetByIdAsync(id);
-
             if (cliente == null)
-
                 return NotFound();
 
             return Ok(cliente);
         }
 
-        //POST: api/clientes
+        // POST: api/Clientes
         [HttpPost]
         public async Task<ActionResult<Cliente>> Post([FromBody] Cliente cliente)
         {
@@ -46,15 +44,14 @@ namespace OsTech.API.Controllers
 
             var created = await _clienteRepository.AddAsync(cliente);
 
-            //Retorna 201 com header Location
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
-        //PUT: api/clientes/5
-        [HttpPut("{id:int}")]
-        public async Task<ActionResult<Cliente>> Put(int id, [FromBody] Cliente cliente)
+        // PUT: api/Clientes/{id}
+        [HttpPut("{id:guid}")]
+        public async Task<ActionResult<Cliente>> Put(Guid id, [FromBody] Cliente cliente)
         {
-            if (id != cliente.Id)
+            if (id != cliente.Id) // Guid x Guid
                 return BadRequest("Id da URL é diferente do corpo da requisição.");
 
             var existing = await _clienteRepository.GetByIdAsync(id);
@@ -65,17 +62,16 @@ namespace OsTech.API.Controllers
             return Ok(updated);
         }
 
-        //DELETE: api/clientes/5
-        [HttpDelete("{id:int}")]
-        public async Task<IActionResult> Delete(int id)
+        // DELETE: api/Clientes/{id}
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id)
         {
             var deleted = await _clienteRepository.DeleteAsync(id);
-
             if (!deleted)
                 return NotFound();
 
             return NoContent();
         }
-
     }
 }
+

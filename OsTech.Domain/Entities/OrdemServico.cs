@@ -1,6 +1,9 @@
-﻿using OsTech.Domain.Enums;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using OsTech.Domain.Enums;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
@@ -11,10 +14,14 @@ namespace OsTech.Domain.Entities
     public class OrdemServico
     {
 
-        public int Id { get; set; }
-        public int ClienteId { get; set; }
-        public int EquipamentoId { get; set; }
-        public string DescricaoProblema { get; set; } = null!;
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public Guid Id { get; set; }
+
+        public Guid ClienteId { get; set; }          // <- Guid
+        public Guid EquipamentoId { get; set; }      // <- Guid
+
+        public string DescricaoProblema { get; set; } = string.Empty;
         public string? Diagnostico { get; set; }
         public decimal? ValorServico { get; set; }
         public StatusOrdemServico Status { get; set; }
@@ -24,9 +31,12 @@ namespace OsTech.Domain.Entities
 
         // Navegações
 
+        [JsonIgnore]              // não aparece no JSON
+        [ValidateNever]           // ASP.NET não valida esse campo
+        public Cliente? Cliente { get; set; }
+        
         [JsonIgnore]
-        public Cliente Cliente { get; set; } = null!;
-        [JsonIgnore]
-        public Equipamento Equipamento { get; set; } = null!;
+        [ValidateNever]           // ASP.NET não valida esse campo
+        public Equipamento? Equipamento { get; set; }
     }
 }

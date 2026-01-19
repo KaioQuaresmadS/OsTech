@@ -1,17 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Threading.Tasks;
 using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 
 namespace OsTech.Domain.Entities
 {
     public class Cliente
     {
-        public int Id { get; set; } //PK
-        public string Nome { get; set; }
+
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)] // Guid gerado pela aplicação
+        public Guid Id { get; set; } //PK
+        public string Nome { get; set; } = string.Empty;
         public string? Telefone { get; set; }
         public string? Email { get; set; }
         public string? Endereco { get; set; }

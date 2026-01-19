@@ -21,10 +21,12 @@ namespace OsTech.Infrastructure.Repositories
 
         public async Task<List<Cliente>> GetAllAsync()
         {
-            return await _context.Clientes.AsNoTracking().ToListAsync();
+            return await _context.Clientes
+                        .AsNoTracking()
+                        .ToListAsync();
         }
 
-        public async Task<Cliente?> GetByIdAsync(int id)
+        public async Task<Cliente?> GetByIdAsync(Guid id)
         {
             return await _context.Clientes
                 .AsNoTracking()
@@ -33,12 +35,23 @@ namespace OsTech.Infrastructure.Repositories
 
         public async Task<Cliente> AddAsync(Cliente cliente)
         {
+            cliente.Id = Guid.NewGuid();
+
+
             _context.Clientes.Add(cliente);
             await _context.SaveChangesAsync();
             return cliente;
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<Cliente> UpdateAsync(Cliente cliente)
+        {
+            _context.Clientes.Update(cliente);
+            await _context.SaveChangesAsync();
+            return cliente;
+        }
+
+
+        public async Task<bool> DeleteAsync(Guid id)
         {
             var cliente = await _context.Clientes.FindAsync(id);
             if (cliente == null)
@@ -47,11 +60,6 @@ namespace OsTech.Infrastructure.Repositories
             _context.Clientes.Remove(cliente);
             await _context.SaveChangesAsync();
             return true;
-        }
-
-        public Task<Cliente> UpdateAsync(Cliente cliente)
-        {
-            throw new NotImplementedException();
         }
     }
 }

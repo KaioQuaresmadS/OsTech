@@ -10,9 +10,9 @@ namespace OsTech.Domain.Interfaces.Repositories
     public interface IClienteRepository
     {
         Task<List<Cliente>> GetAllAsync();
-        Task<Cliente?> GetByIdAsync(int id);
+        Task<Cliente?> GetByIdAsync(Guid id);
         Task<Cliente> AddAsync(Cliente cliente);
         Task<Cliente> UpdateAsync(Cliente cliente);
-        Task<bool> DeleteAsync(int id);
+        Task<bool> DeleteAsync(Guid id);
     }
 }
